@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teen Titans: Escape the Hive</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Avatar Selection Screen -->
+    <div id="avatar-screen" class="screen">
+        <h1>Choose Your Titan</h1>
+        <p class="mission-text">Escape the Hive and reach the end!</p>
+        <div class="avatar-selection">
+            <div class="avatar-option" data-avatar="raven">
+                <img src="raven.png" alt="Raven" class="avatar-img">
+                <p>Raven</p>
+            </div>
+            <div class="avatar-option" data-avatar="robin">
+                <img src="robin.png" alt="Robin" class="avatar-img">
+                <p>Robin</p>
+            </div>
+            <div class="avatar-option" data-avatar="cyborg">
+                <img src="cyborg.png" alt="Cyborg" class="avatar-img">
+                <p>Cyborg</p>
+            </div>
+            <div class="avatar-option" data-avatar="starfire">
+                <img src="starfire.png" alt="Starfire" class="avatar-img">
+                <p>Starfire</p>
+            </div>
+            <div class="avatar-option" data-avatar="beastboy">
+                <img src="beastboy.png" alt="Beast Boy" class="avatar-img">
+                <p>Beast Boy</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Mode Selection Screen -->
+    <div id="mode-screen" class="screen hidden">
+        <h1>Teen Titans: Escape the Hive</h1>
+        <h2>Select Difficulty</h2>
+        <div class="mode-selection">
+            <button class="mode-btn" data-mode="easy">
+                <h3>Easy</h3>
+                <p>Simple maze, basic questions</p>
+                <p>Time: 4 minutes</p>
+                <p>Enemies: Hive Five</p>
+            </button>
+            <button class="mode-btn" data-mode="medium">
+                <h3>Medium</h3>
+                <p>Moderate maze, intermediate questions</p>
+                <p>Time: 2.5 minutes</p>
+                <p>Enemies: Hive Five + Terra + Killer Moth</p>
+            </button>
+            <button class="mode-btn" data-mode="hard">
+                <h3>Hard</h3>
+                <p>Complex maze, challenging questions</p>
+                <p>Time: 1.5 minutes</p>
+                <p>Enemies: All + Slade at the end</p>
+            </button>
+        </div>
+    </div>
+
+    <!-- Question Type Selection Screen -->
+    <div id="question-type-screen" class="screen hidden">
+        <h1>Choose Challenge Type</h1>
+        <div class="question-type-selection">
+            <button class="type-btn" data-type="math">
+                <h3>Math Challenges</h3>
+                <p>Arithmetic problems</p>
+            </button>
+            <button class="type-btn" data-type="geography">
+                <h3>Geography Challenges</h3>
+                <p>World knowledge</p>
+            </button>
+        </div>
+        <button id="start-game-btn">START MISSION</button>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="game-screen" class="screen hidden">
+        <div id="game-info">
+            <div id="timer">Time: 4:00</div>
+            <div id="lives">Lives: ❤️❤️❤️</div>
+            <div id="score">Score: 0</div>
+        </div>
+        
+        <div id="maze-container">
+            <canvas id="maze-canvas" width="600" height="400"></canvas>
+            <div id="player" class="character"></div>
+        </div>
+
+        <div id="controls">
+            <div class="control-row">
+                <button id="up-btn" class="control-btn">↑</button>
+            </div>
+            <div class="control-row">
+                <button id="left-btn" class="control-btn">←</button>
+                <button id="down-btn" class="control-btn">↓</button>
+                <button id="right-btn" class="control-btn">→</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Challenge Screen -->
+    <div id="question-screen" class="screen hidden">
+        <h2 id="question-title">Hive Challenge!</h2>
+        <div id="enemy-image"></div>
+        <div id="question-text"></div>
+        <input type="text" id="answer-input" placeholder="Your answer">
+        <button id="submit-answer">Submit</button>
+        <div id="question-feedback"></div>
+    </div>
+
+    <!-- Victory Screen -->
+    <div id="victory-screen" class="screen hidden">
+        <h1 id="victory-title">Mission Complete!</h1>
+        <div id="victory-image"></div>
+        <div id="victory-stats">
+            <p id="victory-message"></p>
+            <p id="questions-stats">Questions: <span id="correct-count">0</span>/<span id="total-count">0</span> correct</p>
+            <p id="final-score">Final Score: <span id="score-value">0</span></p>
+        </div>
+        <button id="restart-btn">Play Again</button>
+    </div>
+
+    <!-- Defeat Screen -->
+    <div id="defeat-screen" class="screen hidden">
+        <h1 id="defeat-title">Mission Failed!</h1>
+        <div id="hive-image">
+            <img src="gizmo.png" alt="Hive Five" class="defeat-img">
+            <img src="jinx.png" alt="Hive Five" class="defeat-img">
+            <img src="mammoth.png" alt="Hive Five" class="defeat-img">
+        </div>
+        <div id="defeat-stats">
+            <p id="defeat-message">The Hive has captured you!</p>
+            <p id="defeat-questions-stats">Questions: <span id="defeat-correct-count">0</span>/<span id="defeat-total-count">0</span> correct</p>
+            <p id="defeat-final-score">Final Score: <span id="defeat-score-value">0</span></p>
+        </div>
+        <button id="defeat-restart-btn">Try Again</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
